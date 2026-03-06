@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fancy Hair Cutting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <div class="particles"></div>
+    <div id="loadingScreen" class="loading-screen" style="display:none;">
+        <div class="loader"></div>
+        <p class="loading-text">Confirming Appointment...</p>
+    </div>
+    
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">
+        <span class="gold">FANCY</span><br>
+        Hair Salon
+    </div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-overlay">
+        <div class="hero-box">
+            <h1>Fancy Hair Salon</h1>
+            <p class="tagline">Feel Fresh. Look Confident.</p>
+            <a href="#booking" class="btn">Book Appointment</a>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services-wrapper">
+        <div class="services-track">
+            <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=80">
+            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=900&q=80">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80">
+
+            <!-- duplicate images for smooth infinite scroll -->
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80">
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Booking -->
+<section id="booking" class="reveal">
+    <h2>Book Your Appointment</h2>
+    <div class="booking-card">
+        <p class="luxury-text">Relax. Refresh. Reborn.</p>
+
+        <form id="bookingForm">
+
+        <input type="text" name="name" placeholder="Your Name    EX-YASH SUTAR" required>
+
+        <input type="tel" 
+                name="phone" 
+                placeholder="Phone Number" 
+                pattern="[789][0-9]{9}" 
+                maxlength="10"
+                required>
+
+        <select name="service" required>
+            <option value="">Select Service</option>
+            <option>Haircut</option>
+            <option>Beard Trim</option>
+            <option>Facial</option>
+            <option>Hair Spa</option>
+        </select>
+
+        <input type="date" name="date" required>
+
+        <input type="time" name="time" required>
+
+        <button type="submit" class="confirm-btn">Confirm Booking</button>
+    </form>
+    </div>
+
+    <p id="successMessage"></p>
+    <div id="bookingSuccess" class="booking-success">
+
+        <div class="success-card">
+
+            <div class="checkmark-circle">
+                <div class="background"></div>
+                <div class="checkmark draw"></div>
+            </div>
+
+            <h2>Appointment Confirmed</h2>
+
+            <p class="success-info">
+                Service: <b id="serviceBooked"></b><br>
+                Time: <b id="timeBooked"></b>
+            </p>
+
+            <p class="thank-text">
+                Thank you for visiting <span>Fancy Hair Salon</span>
+            </p>
+
+            <div id="featureContainer"></div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>About Us</h2>
+
+    <div class="about-container">
+        <img src="old-shop-photo1.jpg">
+        <img src="old-shop-photo2.jpg">
+    </div>
+
+    <p>Fancy Hair Salon, Main Road, Kolhapur</p>
+    <p>Phone: +91 XXXXX XXXXX</p>
+    <p>Instagram: @fancyhairsalon</p>
+</section>
+
+<script src="script.js"></script>
+<!-- Premium Custom Modal -->
+<div id="customModal" class="modal">
+  <div class="modal-content">
+    <h3>Booking Notice</h3>
+    <p id="modalMessage"></p>
+    <button onclick="closeModal()">OK</button>
+  </div>
+</div>
+</body>
+</html>

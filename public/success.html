@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointment Confirmed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+.success-wrapper{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:12vh; /* card sits at top 30% area */
+}
+
+.success-card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,215,0,0.4);
+    padding:28px 20px;
+    border-radius:18px;
+    max-width:300px;
+    width:88%;
+    box-shadow:0 0 30px rgba(255,215,0,0.2);
+}
+
+.success-card h2{
+    color:gold;
+    margin-top:15px;
+}
+
+.booking-details{
+    margin-top:20px;
+    font-size:18px;
+}
+
+.check{
+    font-size:70px;
+    color:gold;
+    animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0)}
+    100%{transform:scale(1)}
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="success-wrapper">
+
+    <div class="success-card">
+        <h3>(take screen-shot please)</h3>
+
+        <!-- LOTTIE TICK -->
+        <div class="tick-box">
+            <lottie-player
+                src="tick.json"
+                background="transparent"
+                speed="1"
+                style="width:120px;height:120px"
+                autoplay>
+            </lottie-player>
+        </div>
+        
+
+        <h2>Appointment Confirmed</h2>
+
+        <p class="booking-info">
+            Name: <b id="customerName"></b><br>
+            Service: <b id="serviceName"></b><br>
+            Date: <b id="bookingDate"></b><br>
+            Time: <b id="bookingTime"></b>
+        </p>
+
+        <p class="thank-text">
+            Thank you for visiting <span>Fancy Hair Salon</span><br><br>
+
+            <span class="dev-note">
+                *If you want to make this type of software contact - 9552409876 🌍 (YashDevs) 🌍*
+            </span>
+        </p>
+
+        <div id="featureContainer"></div>
+
+    </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name") || "-";
+const service = params.get("service") || "-";
+const date = params.get("date") || "-";
+const time24 = params.get("time") || "-";
+
+document.getElementById("customerName").innerText = name;
+document.getElementById("serviceName").innerText = service;
+document.getElementById("bookingDate").innerText = date;
+
+function formatDate(dateString){
+
+    if(dateString === "-") return "-";
+
+    const dateObj = new Date(dateString);
+
+    const day = dateObj.getDate();
+    const month = dateObj.toLocaleString('default', { month: 'long' });
+    const year = dateObj.getFullYear();
+
+    return `${day} ${month} ${year}`;
+}
+
+document.getElementById("bookingDate").innerText = formatDate(date);
+/* Convert time to 12 hour */
+
+function convertTo12Hour(time){
+
+    if(time === "-") return "-";
+
+    const [hour, minute] = time.split(":");
+
+    let h = parseInt(hour);
+    const ampm = h >= 12 ? "PM" : "AM";
+
+    h = h % 12;
+    h = h ? h : 12;
+
+    return `${h}:${minute} ${ampm}`;
+}
+
+document.getElementById("bookingTime").innerText = convertTo12Hour(time24);
+/* ===== Confetti Celebration ===== */
+
+function launchConfetti(){
+
+    const duration = 1500;
+    const end = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 3,
+            angle: 60,
+            spread: 70,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 3,
+            angle: 120,
+            spread: 70,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+}
+
+/* start confetti after page loads */
+setTimeout(launchConfetti, 300);
+</script>
+
+</body>
+</html>

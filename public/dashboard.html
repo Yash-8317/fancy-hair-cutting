@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f0f">
+    <title>Fancy Hair Salon - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* ===== SERVICES PREMIUM UI ===== */
+
+        .srv-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(29,191,115,0.12);
+        }
+
+        .service-total {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .service-total span {
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        .service-total h2 {
+            margin: 5px 0 0;
+            font-size: 30px;
+            color: #1DBF73;
+        }
+
+        .service-chart-container {
+            position: relative;
+            height: 260px;
+            margin-bottom: 30px;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .service-item {
+            background: #F8FAFC;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .service-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .service-bar {
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .service-bar-fill {
+            height: 100%;
+            background: #1DBF73;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+        
+        /* ===== REVENUE PREMIUM DESIGN ===== */
+
+        .revenue-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(29,191,115,0.12);
+            margin-top: 20px;
+        }
+
+        .revenue-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .revenue-total span {
+            font-size: 15px;
+            color: #6B7280;
+        }
+
+        .revenue-total h2 {
+            margin: 0;
+            font-size: 26px;
+            color: #1DBF73;
+        }
+
+        .revenue-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .rev-filter {
+            background: #EAF7F0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+
+        .rev-filter:hover {
+            background: #d3f2e2;
+        }
+
+        .active-rev {
+            background: #1DBF73;
+            color: white;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            padding-top: 10px;
+        }
+        #revenueChart {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .booking-summary-box {
+            background: #111827;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 1px solid #1DBF73;
+            text-align: right;
+            min-width: 9px;
+        }
+        #searchInput {
+            background: #111827;
+            border: 1px solid #1DBF73;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            width: 90%;
+        }
+        /* MOBILE TABLE SCROLL FIX */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .table-wrapper table {
+            min-width: 1px;  /* important for 8 columns */
+        }
+
+
+        #dateStats {
+            background: #1F2933;
+            color: #E5E7EB;
+        }
+
+        #dateStats p {
+            color: #E5E7EB;
+        }
+        
+        /* APPLY SAME STYLE TO ALL REPORT TABLES */
+        #todayReport table,
+        #weekReport table,
+        #monthReport table,
+        #yearReport table,
+        #dateReport table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e1e1e;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #todayReport th,
+        #weekReport th,
+        #monthReport th,
+        #yearReport th,
+        #dateReport th {
+
+            background: #FFD700;
+            color: black;
+            padding: 12px;
+        }
+
+        #todayReport td,
+        #weekReport td,
+        #monthReport td,
+        #yearReport td,
+        #dateReport td {
+            background: #1F2933;
+            color: #ffffff;
+            padding: 12px;
+        }
+
+        #todayReport tr:last-child td,
+        #weekReport tr:last-child td,
+        #monthReport tr:last-child td,
+        #yearReport tr:last-child td {
+            border-bottom: none;
+        }
+        #todayReport table {
+            margin-top: 15px;
+        }
+        /* FIX TODAY REPORT TABLE MOBILE ISSUE */
+        /* MOBILE FIX FOR ALL REPORT TABLES */
+        #todayReport table,
+        #weekReport table,
+        #monthReport table,
+        #yearReport table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        #todayReport th,
+        #todayReport td,
+        #weekReport th,
+        #weekReport td,
+        #monthReport th,
+        #monthReport td,
+        #yearReport th,
+        #yearReport td,
+        #dateReport th,
+        #dateReport td {
+            font-size: 13px;
+            padding: 8px 4px;
+            word-break: break-word;
+        }
+
+        /* CONTROL COLUMN WIDTHS */
+        th:nth-child(1), td:nth-child(1) { width: 18%; }  /* Name */
+        th:nth-child(2), td:nth-child(2) { width: 31%; }  /* Phone */
+        th:nth-child(3), td:nth-child(3) { width: 20%; }  /* Service */
+        th:nth-child(4), td:nth-child(4) { width: 14%; }  /* Price */
+        th:nth-child(5), td:nth-child(5) { width: 14%; }  /* Time */
+
+        #todayReport th:nth-child(5),
+        #todayReport td:nth-child(5),
+        #weekReport td:nth-child(5),
+        #monthReport th:nth-child(5),
+        #monthReport td:nth-child(5),
+        #yearReport th:nth-child(5),
+        #yearReport td:nth-child(5),
+        #dateReport th:nth-child(5),
+        #dateReport td:nth-child(5) {
+            width: 50px; /* controls time column */
+        }
+
+        #todayReport {
+            padding-bottom: 100px; /* prevents overlap with bottom nav */
+        }
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 60px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            padding-left: 18px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            z-index: 9999;
+        }
+        .container {
+            display: flex;
+            margin-top: 60px;  /* push below header */
+            min-height: calc(100vh - 60px);
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        .content {
+            display: none;
+            animation: fadeTab 0.3s ease;
+        }
+
+        @keyframes fadeTab {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(
+                135deg,
+                #EAF7F0 0%,
+                #DFF5E8 50%,
+                #F0FBF5 100%
+            );
+            color: #1E1E1E;
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+        }
+        .sidebar {
+            width: 23px;
+            min-width: 200px;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            padding-top: 40px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #D4AF37;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .sidebar button {
+            background: none;
+            border: none;
+            color: #555;
+            padding: 20px 35px;
+            margin: 6px 12px;
+            border-radius: 12px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s ease;
+        }
+        .sidebar button {
+            transition: all 0.25s ease;
+        }
+
+        .sidebar button .icon {
+            transition: transform 0.25s ease;
+        }
+
+        .sidebar button:hover .icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+        
+
+        .sidebar button.active {
+            background: #1DBF73;
+            color: white;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .sidebar button:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+        }
+        .sidebar {
+            scroll-behavior: smooth;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .main h1 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #1DBF73;
+        }
+
+        .content {
+            display: none;
+        }
+
+        .active-content {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(29,191,115,0.15);
+        }
+
+        .card h3 {
+            color: #6B7280;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .card p {
+            font-size: 20px;
+            color: #1DBF73;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        /* BOOKING TABLE TEXT FIX */
+        #bookings table tbody td {
+            color: #ffffff;
+        }
+
+        #bookings table tbody tr {
+            background: #1e1e1e;
+        }
+
+        /* BOOKING GREEN THEME */
+
+        #bookings table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111827; /* deep elegant dark */
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(29,191,115,0.15);
+        }
+
+        #bookings th {
+            background: linear-gradient(135deg, #1DBF73, #169c5c);
+            color: white;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        #bookings td {
+            padding: 14px;
+            color: #E5E7EB;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        #bookings tr {
+            transition: 0.25s ease;
+        }
+
+        #bookings tr:hover {
+            background: #1F2937;
+        }
+
+        /* Regular badge color */
+        #bookings td:nth-child(7) {
+            font-weight: 600;
+            color: #22C55E;
+        }
+
+        /* Delete button style */
+        .delete-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        input {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            width: 300px;
+        }
+
+        .filter-btn {
+            background: #111827;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 8px 18px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #1DBF73;
+            color: white;
+        }
+
+        .active-filter {
+            background: #1DBF73;
+            color: white;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .delete-btn {
+            background: red;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+        .rev-filter {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .rev-filter:hover {
+            border-color: #D4AF37;
+        }
+
+        .active-rev {
+            background: gold;
+            color: black;
+        }
+        .srv-filter {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .srv-filter:hover {
+            border-color: #D4AF37;
+        }
+
+        .active-srv {
+            background: gold;
+            color: black;
+        }
+        #serviceList {
+            animation: fadeIn 0.4s ease;
+        }
+        .back-btn {
+            background: #1DBF73;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #18a965;
+            transform: translateX(-3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) and (orientation: portrait) {
+
+            /* Layout column */
+            .container {
+                flex-direction: column;
+            }
+
+            /* Compact table */
+            #bookings th,
+            #bookings td {
+                font-size: 11px;
+                padding: 8px 4px;
+            }
+
+            tr {
+                background: #1e1e1e;
+                border: 1px solid #333;
+            }
+
+            td {
+                border: none;
+                text-align: left;
+                font-size: 13px;
+            }
+
+            #revenue {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            #totalRevenueAmount {
+                font-size: 20px;
+            }
+
+            /* =========================
+            CLEAN SLIM APP STYLE NAV
+            ========================= */
+
+            .sidebar {
+                position: fixed !important;
+                bottom: 0;
+                left: 0;
+                width: 100vw;
+                height: 87px;              /* slim height */
+                padding-top: 0 !important; /* remove desktop padding */
+                background: #f7f7f7;
+                border-top: 1px solid #ddd;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                z-index: 9999;
+            }
+
+            .sidebar-buttons {
+                display: flex;
+                width: 100%;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            .sidebar button {
+                background: none;
+                border: none;
+                color: #888;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                border-radius: 12px;
+                padding: 0;          /* important */
+                margin: 0;
+            }
+
+            .sidebar button .icon {
+                font-size: 22px;     /* smaller icon */
+                margin-bottom: 2px;
+            }
+
+            .sidebar button.active {
+                background: none;    /* remove circle */
+                color: #1db862;
+            }
+
+            .sidebar button.active .icon {
+                color: #1db862;
+            }
+
+            /* push content above nav */
+            .main {
+                margin-top: 70px;
+                margin-bottom: 110px;
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            canvas {
+                width: 100% !important;
+                height: auto !important;
+            }
+            /* ===== GREEN DASHBOARD THEME (PORTRAIT ONLY) ===== */
+
+            body {
+                background: #EAF7F0 !important;
+                color: #1E1E1E !important;
+            }
+
+            .main h1 {
+                color: #1DBF73 !important;
+            }
+
+            .card {
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.05) !important;
+            }
+
+            .card h3 {
+                color: #8E8E8E !important;
+            }
+
+            .card p {
+                color: #1DBF73 !important;
+                font-weight: 600;
+            }
+
+            /* Stack cards vertically in portrait */
+            /* ===== PORTRAIT DASHBOARD GRID ===== */
+
+            .stats {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stats .card:first-child {
+                grid-column: span 2;   /* Today's Summary full width */
+            }
+
+            /* Smaller compact cards */
+            .card {
+                padding: 14px !important;
+                border-radius: 14px !important;
+            }
+
+            .card h3 {
+                font-size: 13px !important;
+                margin-bottom: 6px !important;
+            }
+
+            .card p {
+                font-size: 16px !important;
+                margin: 0 !important;
+            }
+
+            /* Smooth animation */
+            .card {
+                animation: fadeUp 0.4s ease;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+        /* ===== DESKTOP FIX FOR SERVICE CHART ===== */
+        @media (min-width: 769px) {
+
+            .service-chart-container {
+                height: 320px;
+                max-width: 500px;   /* control width */
+                margin: 0 auto 30px auto;  /* center it */
+            }
+
+        }
+        /* LANDSCAPE MOBILE COMPACT TABLE */
+        @media (max-width: 1024px) and (orientation: landscape) {
+
+            .main {
+                padding: 10px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 6px 4px;
+                font-size: 12px;
+            }
+
+            th {
+                font-size: 13px;
+            }
+
+            .sidebar {
+                width: 160px;   /* reduce sidebar width */
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+        /* ===== REMINDER PROFESSIONAL DESIGN ===== */
+
+        
+
+        .reminder-card {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(29,191,115,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s ease;
+        }
+
+        .reminder-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(29,191,115,0.15);
+        }
+
+        .reminder-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .reminder-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #111;
+        }
+
+        .reminder-meta {
+            font-size: 13px;
+            color: #6B7280;
+        }
+
+        .reminder-btn {
+            background: #1DBF73;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .reminder-btn:hover {
+            background: #18a965;
+        }
+        
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            #reminders {
+                padding: 0 10px;
+            }
+
+            .reminder-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .reminder-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        /* REMINDER BADGE */
+
+        .rem-btn{
+            position:relative;
+        }
+
+        .reminder-badge{
+            position:absolute;
+            top:-4px;
+            right:6px;
+
+            background:#ff3b30;
+            color:white;
+
+            font-size:10px;
+            font-weight:600;
+
+            padding:2px 6px;
+            border-radius:10px;
+
+            min-width:16px;
+            text-align:center;
+        }
+        
+        
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="top-header">
+        Fancy Hair Salon
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-buttons">
+
+            <button class="active" onclick="showTab('overview', this)">
+                <span class="material-symbols-outlined icon">home</span>
+                <span class="label">Dash</span>
+            </button>
+
+            <button onclick="showTab('bookings', this)">
+                <span class="material-symbols-outlined icon">event</span>
+                <span class="label">Book</span>
+            </button>
+
+            <button onclick="showTab('revenue', this)">
+                <span class="material-symbols-outlined icon">payments</span>
+                <span class="label">Rev</span>
+            </button>
+
+            <button onclick="showTab('services', this)">
+                <span class="material-symbols-outlined icon">content_cut</span>
+                <span class="label">Serv</span>
+            </button>
+
+            <button onclick="showTab('reminders', this)" class="rem-btn">
+
+                <span class="material-symbols-outlined icon">notifications</span>
+
+                <span class="label">Rem</span>
+
+                <span id="reminderBadge" class="reminder-badge" style="display:none;">0</span>
+
+            </button>
+
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- OVERVIEW -->
+        <div id="overview" class="content active-content">
+            <h1>Business Overview</h1>
+
+            <div class="stats">
+                <div class="card">
+                    <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                    <div onclick="openDateReport()"
+                        style="margin-top:15px; background:#1F2933; padding:14px; border-radius:14px; cursor:pointer;">
+                    <h2 style="color:#1DBF73; font-weight:600;">🧾 Today's Summary</h2>
+                    <div id="todaySummary" style="margin-top:10px;"></div>
+                    <button onclick="generateClosingReport()"
+                        style="
+                            margin-top:15px;
+                            padding:8px 16px;
+                            background:#ffffff;
+                            border:2px solid #1DBF73;
+                            color:#1DBF73;
+                            border-radius:8px;
+                            cursor:pointer;
+                            font-weight:600;
+                        ">
+                        Generate Closing Report
+                    </button>
+                </div>
+                </div>
+                <div class="card" style="cursor:pointer;" onclick="openTodayReport()">
+                    <h3>Today's Revenue</h3>
+                    <p>₹ <span id="todayRevenue">0</span></p>
+                </div>
+                <div class="card" onclick="openWeekReport()">
+                    <h3>Weekly Revenue</h3>
+                    <p>₹ <span id="weeklyRevenue">0</span></p>
+                </div>
+                <div class="card" onclick="openMonthReport()">
+                    <h3>Monthly Revenue</h3>
+                    <p>₹ <span id="monthlyRevenue">0</span></p>
+                </div>
+                <div class="card" onclick="openYearReport()">
+                    <h3>Yearly Revenue</h3>
+                    <p>₹ <span id="yearlyRevenue">0</span></p>
+                </div>
+            </div>
+        </div>
+        <div id="todayReport" class="content">
+            <button onclick="showTab('overview', document.querySelector('.sidebar button'))"
+                style="
+                    margin-bottom:15px;
+                    padding:6px 14px;
+                    background:#1DBF73;
+                    border:none;
+                    border-radius:8px;
+                    color:white;
+                    cursor:pointer;
+                    font-weight:500;
+                ">
+                ← Back to Dashboard
+            </button>
+            <h1>Today's Detailed Report</h1>
+            
+            <div id="todayStats" style="
+            background:#1F2933;
+            padding:20px;
+            border-radius:16px;
+            margin-bottom:30px;
+            position:relative;
+            z-index:1;
+        "></div>
+
+            <button onclick="downloadTodayPDF()" style="
+                margin-bottom:15px;
+                padding:8px 15px;
+                background:#1DBF73;
+                border:none;
+                border-radius:8px;
+                color:white;
+                cursor:pointer;
+                font-weight:600;
+            ">
+                Download PDF
+            </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="todayTable"></tbody>
+            </table>
+        </div>
+        
+        <div id="weekReport" class="content">
+            <button onclick="showTab('overview', document.querySelector('.sidebar button'))"
+                style="
+                    margin-bottom:15px;
+                    padding:6px 14px;
+                    background:#1DBF73;
+                    border:none;
+                    border-radius:8px;
+                    color:white;
+                    cursor:pointer;
+                    font-weight:500;
+                ">
+                ← Back to Dashboard
+            </button>
+            <h1>Weekly Detailed Report</h1>
+            
+            <div id="weekStats" style="
+            background:#1F2933;
+            padding:20px;
+            border-radius:16px;
+            margin-bottom:30px;
+            position:relative;
+            z-index:1;
+        "></div>
+
+        <button onclick="downloadReportPDF('week')" style="
+            margin-bottom:15px;
+            padding:8px 15px;
+            background:#1DBF73;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        ">
+            Download Weekly PDF
+        </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="weekTable"></tbody>
+            </table>
+        </div>
+        <div id="monthReport" class="content">
+            <button onclick="showTab('overview', document.querySelector('.sidebar button'))"
+                style="
+                    margin-bottom:15px;
+                    padding:6px 14px;
+                    background:#1DBF73;
+                    border:none;
+                    border-radius:8px;
+                    color:white;
+                    cursor:pointer;
+                    font-weight:500;
+                ">
+                ← Back to Dashboard
+            </button>
+            <h1>Monthly Detailed Report</h1>
+            <div id="monthStats" style="
+            background:#1F2933;
+            padding:20px;
+            border-radius:16px;
+            margin-bottom:30px;
+            position:relative;
+            z-index:1;
+        "></div>
+
+        <button onclick="downloadReportPDF('month')" style="
+            margin-bottom:15px;
+            padding:8px 15px;
+            background:#1DBF73;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        ">
+            Download Monthly PDF
+        </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="monthTable"></tbody>
+            </table>
+        </div>
+        <div id="yearReport" class="content">
+            <button onclick="showTab('overview', document.querySelector('.sidebar button'))"
+                style="
+                    margin-bottom:15px;
+                    padding:6px 14px;
+                    background:#1DBF73;
+                    border:none;
+                    border-radius:8px;
+                    color:white;
+                    cursor:pointer;
+                    font-weight:500;
+                ">
+                ← Back to Dashboard
+            </button>
+            <h1>Yearly Detailed Report</h1>
+            <div id="yearStats" style="
+            background:#1F2933;
+            padding:20px;
+            border-radius:16px;
+            margin-bottom:30px;
+            position:relative;
+            z-index:1;
+        "></div>
+
+        <button onclick="downloadReportPDF('year')" style="
+            margin-bottom:15px;
+            padding:8px 15px;
+            background:#1DBF73;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        ">
+            Download Yearly PDF
+        </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="yearTable"></tbody>
+            </table>
+        </div>   
+        <div id="dateReport" class="content">
+            <h1>Date Wise Report</h1>
+
+            <button onclick="showTab('overview', document.querySelector('.sidebar button'))"
+                    class="back-btn">
+                ← Back to Dashboard
+            </button>
+
+            <div style="margin:20px 0;">
+                <input type="date"
+                    id="selectedDate"
+                    onchange="loadDateReport()"
+                    style="
+                            width:90%;
+                            padding:12px;
+                            border-radius:12px;
+                            border:none;
+                            background:#111;
+                            color:white;
+                            font-size:15px;
+                    ">
+            </div>
+
+            <div id="dateStats"
+                style="background:#1F2933;
+                        padding:20px;
+                        border-radius:16px;
+                        margin-bottom:30px;">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="dateTable"></tbody>
+            </table>
+        </div> 
+
+            
+
+        <!-- BOOKINGS -->
+        <div id="bookings" class="content">
+            <h1>All Bookings</h1>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+
+                <div class="booking-summary-box">
+                    <div id="summaryLabel" style="font-size:13px; color:#9CA3AF;">All</div>
+                    <div id="animatedCount" style="font-size:28px; font-weight:700; color:#1DBF73;">0</div>
+                </div>
+
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <input type="text"
+                    id="searchInput"
+                    placeholder="Search customer by name or phone...">
+            </div>
+
+            <div style="margin-bottom:20px; display:flex; gap:10px;">
+                <button class="filter-btn active-filter" onclick="filterCustomers('all', this)">All</button>
+                <button class="filter-btn" onclick="filterCustomers('regular', this)">Regular</button>
+                <button class="filter-btn" onclick="filterCustomers('new', this)">New</button>
+            </div>
+
+            <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Regular</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTable"></tbody>
+            </table>
+        </div>
+        </div>
+
+        <!-- REVENUE -->
+        <div id="revenue" class="content">
+
+            <h1>Revenue Analytics</h1>
+
+            <div class="revenue-card">
+                <div class="revenue-total">
+                    <span>Total Revenue</span>
+                    <h2>₹ <span id="totalRevenueAmount">0</span></h2>
+                </div>
+
+                <div class="revenue-filters">
+                    <button class="rev-filter active-rev" onclick="loadRevenue('day', this)">Day</button>
+                    <button class="rev-filter" onclick="loadRevenue('week', this)">Week</button>
+                    <button class="rev-filter" onclick="loadRevenue('month', this)">Month</button>
+                    <button class="rev-filter" onclick="loadRevenue('year', this)">Year</button>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- SERVICES -->
+        <div id="services" class="content">
+            <h1>Service Performance</h1>
+
+            <div class="srv-filters">
+                <button class="srv-filter active-srv" onclick="loadServiceUsage('day', this)">Day</button>
+                <button class="srv-filter" onclick="loadServiceUsage('week', this)">Week</button>
+                <button class="srv-filter" onclick="loadServiceUsage('month', this)">Month</button>
+                <button class="srv-filter" onclick="loadServiceUsage('year', this)">Year</button>
+            </div>
+
+            <div class="service-card">
+
+                <div class="service-total">
+                    <span>Total Services Used</span>
+                    <h2 id="totalServiceCount">0</h2>
+                </div>
+
+                <div class="service-chart-container">
+                    <canvas id="serviceChart"></canvas>
+                </div>
+
+                <div id="serviceList" class="service-list"></div>
+
+            </div>
+        </div>
+
+        
+        <div id="reminders" class="content">
+            <h1>Customer Reminders</h1>
+            <div id="reminderList"></div>
+        </div>
+
+
+<script>
+
+function showTab(tabId, btn) {
+    document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.querySelectorAll(".content").forEach(c => c.classList.remove("active-content"));
+    document.getElementById(tabId).classList.add("active-content");
+
+    if (tabId === "revenue") {
+        loadRevenue('day', document.querySelector('.rev-filter'));
+    }
+
+    if (tabId === "services") {
+        loadServiceUsage('day', document.querySelector('.srv-filter'));
+    }
+    if (tabId === "reminders") {
+        loadReminders();
+    }
+}
+
+let allBookings = [];
+function getCustomerCounts() {
+
+    const phoneCount = {};
+    allBookings.forEach(b => {
+        phoneCount[b.phone] = (phoneCount[b.phone] || 0) + 1;
+    });
+
+    let regular = 0;
+
+    allBookings.forEach(b => {
+        if (phoneCount[b.phone] > 1) {
+            regular++;
+        }
+    });
+
+    const total = allBookings.length;
+    const newCount = total - regular;
+
+    return {
+        all: total,
+        regular: regular,
+        new: newCount
+    };
+}
+
+function animateCount(target) {
+
+    const el = document.getElementById("animatedCount");
+    let current = 0;
+
+    const step = Math.ceil(target / 20);
+
+    const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+            current = target;
+            clearInterval(interval);
+        }
+        el.innerText = current;
+    }, 20);
+}
+
+async function loadData() {
+    const res = await fetch("/bookings");
+    const data = await res.json();
+
+    allBookings = data;
+    const counts = getCustomerCounts();
+    animateCount(counts.all);
+    document.getElementById("summaryLabel").innerText = "All";
+    renderBookings(allBookings);
+    calculateStats(data);
+    updateTodaySummary(data);
+    
+}
+
+function renderBookings(data) {
+    const table = document.getElementById("bookingTable");
+    table.innerHTML = "";
+
+    const phoneCount = {};
+    allBookings.forEach(b => {
+        phoneCount[b.phone] = (phoneCount[b.phone] || 0) + 1;
+    });
+
+    [...data].reverse().forEach(b => {
+        const isRegular = phoneCount[b.phone] > 1;
+
+        table.innerHTML += `
+            <tr>
+                <td>${b.name}</td>
+            <td>${b.phone}</td>
+            <td>${b.service}</td>
+            <td>${b.price}</td>
+            <td>${formatDate(b.createdAt)}</td>
+            <td>${formatTime(b.time)}</td>
+            <td>${isRegular ? '✔' : '—'}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteBooking('${b._id}')">Delete</button>
+            </td>
+            </tr>
+        `;
+    });
+}
+
+async function deleteBooking(id) {
+    if (!confirm("Are you sure you want to delete this booking?")) return;
+
+    await fetch(`/bookings/${id}`, { method: "DELETE" });
+    loadData();
+}
+
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+
+    if (value === "") {
+        renderBookings(allBookings);
+        return;
+    }
+
+    const filtered = allBookings.filter(b =>
+        b.name.toLowerCase().includes(value) ||
+        b.phone.includes(value)
+    );
+
+    renderBookings(filtered);
+});
+
+function filterCustomers(type, btn) {
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(b => b.classList.remove("active-filter"));
+
+    btn.classList.add("active-filter");
+
+    const counts = getCustomerCounts();
+
+    document.getElementById("summaryLabel").innerText =
+        type.charAt(0).toUpperCase() + type.slice(1);
+
+    animateCount(counts[type]);
+
+    if (type === "all") {
+        renderBookings(allBookings);
+        return;
+    }
+
+    const phoneCount = {};
+    allBookings.forEach(b => {
+        phoneCount[b.phone] = (phoneCount[b.phone] || 0) + 1;
+    });
+
+    const filtered = allBookings.filter(b => {
+        const isRegular = phoneCount[b.phone] > 1;
+        if (type === "regular") return isRegular;
+        if (type === "new") return !isRegular;
+    });
+
+    renderBookings(filtered);
+}
+function formatDate(dateString) {
+    const date = new Date(dateString);
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+
+    return `${day}/${month}/${year}`;
+}
+function formatTime(timeString) {
+
+    const [hour, minute] = timeString.split(":");
+
+    let h = parseInt(hour);
+    let period = "AM";
+
+    if (h >= 12) {
+        period = "PM";
+        if (h > 12) h -= 12;
+    }
+
+    if (h === 0) h = 12;
+
+    return `${h}:${minute} ${period}`;
+}
+
+
+function calculateStats(data) {
+    let todayRevenue = 0;
+    let weeklyRevenue = 0;
+    let monthlyRevenue = 0;
+    let yearlyRevenue = 0;
+
+    const now = new Date();
+    const today = now.toDateString();
+    const last7 = new Date();
+    last7.setDate(now.getDate() - 7);
+
+    data.forEach(b => {
+        const date = new Date(b.createdAt);
+        const price = b.price;
+
+        if (date.toDateString() === today) todayRevenue += price;
+        if (date >= last7) weeklyRevenue += price;
+        if (date.getMonth() === now.getMonth()) monthlyRevenue += price;
+        if (date.getFullYear() === now.getFullYear()) yearlyRevenue += price;
+    });
+
+    document.getElementById("totalBookings").innerText = data.length;
+    document.getElementById("todayRevenue").innerText = todayRevenue;
+    document.getElementById("weeklyRevenue").innerText = weeklyRevenue;
+    document.getElementById("monthlyRevenue").innerText = monthlyRevenue;
+    document.getElementById("yearlyRevenue").innerText = yearlyRevenue;
+}
+
+
+let revenueChart;
+
+async function loadRevenue(filter, btn) {
+
+    document.querySelectorAll(".rev-filter")
+        .forEach(b => b.classList.remove("active-rev"));
+
+    if (btn) btn.classList.add("active-rev");
+
+    const res = await fetch(`/revenue?filter=${filter}`);
+    const data = await res.json();
+
+    const fixedServices = ["Haircut", "Beard Trim", "Facial", "Hair Spa"];
+
+    const revenueMap = {};
+
+    data.forEach(item => {
+        revenueMap[item._id] = item.totalRevenue;
+    });
+
+    const labels = fixedServices;
+
+    const values = fixedServices.map(service => revenueMap[service] || 0);
+    // 🔥 Calculate total revenue
+    const totalRevenue = values.reduce((a, b) => a + b, 0);
+    document.getElementById("totalRevenueAmount").innerText = totalRevenue;
+
+    const colors = ["gold", "#ff9800", "#4caf50", "#2196f3", "#e91e63"];
+
+    if (revenueChart) {
+        revenueChart.destroy();
+    }
+
+    revenueChart = new Chart(document.getElementById("revenueChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Revenue (₹)",
+                data: values,
+                backgroundColor: colors
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,  // IMPORTANT
+            plugins: {
+                legend: { display: false }
+            },
+            layout: {
+                padding: {
+                    top: 10,
+                    bottom: 10,
+                    left: 10,
+                    right: 10
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: "#374151",
+                        font: { size: 12 },
+                        maxRotation: 0,
+                        minRotation: 0,
+                        autoSkip: false
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#374151",
+                        padding:2,
+                        font: { size: 11 }
+                    },
+                    grid: {
+                        color: "rgba(0,0,0,0.05)"
+                    },
+                    afterFit: function(scale) {
+                        scale.width = 40;   // reduce left axis width (default is bigger)
+                    }
+                }
+            }
+        }
+    });
+}
+let serviceChart;
+
+async function loadServiceUsage(filter, btn) {
+
+    document.querySelectorAll(".srv-filter")
+        .forEach(b => b.classList.remove("active-srv"));
+
+    if (btn) btn.classList.add("active-srv");
+
+    const res = await fetch(`/services-usage?filter=${filter}`);
+    const data = await res.json();
+
+    const fixedServices = ["Haircut", "Beard Trim", "Facial", "Hair Spa"];
+    const colors = {
+        "Haircut": "gold",
+        "Beard Trim": "#ff9800",
+        "Facial": "#4caf50",
+        "Hair Spa": "#2196f3"
+    };
+
+    const usageMap = {};
+    data.forEach(item => {
+        usageMap[item._id] = item.count;
+    });
+
+    const labels = fixedServices;
+    const values = fixedServices.map(service => usageMap[service] || 0);
+    
+
+    // 🔹 UPDATE LEFT SIDE LIST
+    const listDiv = document.getElementById("serviceList");
+    listDiv.innerHTML = "";
+
+    const total = values.reduce((a, b) => a + b, 0);
+    document.getElementById("totalServiceCount").innerText = total;
+
+    labels.forEach((service, index) => {
+
+        const percentage = total > 0
+            ? ((values[index] / total) * 100).toFixed(1)
+            : 0;
+
+        const item = document.createElement("div");
+        item.className = "service-item";
+
+        item.innerHTML = `
+            <div class="service-item-header">
+                <span>${service}</span>
+                <span>${values[index]} (${percentage}%)</span>
+            </div>
+            <div class="service-bar">
+                <div class="service-bar-fill" style="width:${percentage}%"></div>
+            </div>
+        `;
+
+        listDiv.appendChild(item);
+    });
+
+    // 🔹 UPDATE CHART
+    if (serviceChart) {
+        serviceChart.destroy();
+    }
+
+    serviceChart = new Chart(document.getElementById("serviceChart"), {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: labels.map(service => colors[service])
+            }]
+        },
+        options: {
+            cutout: "65%",
+            animation: {
+                duration: 800,
+                easing: 'easeOutQuart'
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+
+    });
+}
+async function loadReminders() {
+
+    const res = await fetch("/reminders");
+    const data = await res.json();
+     // ⭐ ADD THIS CODE
+    const badge = document.getElementById("reminderBadge");
+
+    if (data.length > 0) {
+        badge.style.display = "inline-block";
+        badge.innerText = data.length;
+    } else {
+        badge.style.display = "none";
+    }
+
+    const list = document.getElementById("reminderList");
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<p style='color:gray;'>No customers due for reminder.</p>";
+        return;
+    }
+
+    data.forEach(customer => {
+
+        list.innerHTML += `
+            <div class="reminder-card">
+                <div class="reminder-info">
+                    <div class="reminder-name">${customer.name}</div>
+                    <div class="reminder-meta">📅 Last Visit: ${customer.lastVisitDate}</div>
+                    <div class="reminder-meta">📞 ${customer.phone}</div>
+                </div>
+
+                <button class="reminder-btn"
+                    onclick="sendWhatsApp('${customer.phone}', '${customer.name}')">
+                    Send
+                </button>
+            </div>
+        `;
+    });
+}
+async function updateReminderBadge(){
+
+    const res = await fetch("/reminders");
+    const data = await res.json();
+
+    const badge = document.getElementById("reminderBadge");
+
+    if(data.length > 0){
+        badge.style.display = "inline-block";
+        badge.innerText = data.length;
+    }else{
+        badge.style.display = "none";
+    }
+}
+function sendWhatsApp(phone, name) {
+
+    const message = `Hi ${name} 😊
+
+It’s been around 30 days since your last visit to our Fancy Hair Salon 💇
+Maybe it’s the perfect time for a fresh haircut ✂️
+Whenever you feel ready, we’ll be happy to see you again ⭐
+
+नमस्कार ${name},
+तुमच्या शेवटच्या भेटीला जवळपास ३० दिवस झाले आहेत 😊
+नवीन हेअरकट ✂️ करून फ्रेश वाटण्यासाठी वेळ मिळाला तर नक्की या.
+तुमची पुन्हा सेवा करण्यासाठी आम्ही आनंदाने वाट पाहत आहोत ❤️
+
+नमस्ते ${name},
+आपकी पिछली विज़िट को लगभग 30 दिन हो गए हैं 😊
+शायद एक नया हेयरकट ✂️ अच्छा रहेगा.
+जब भी समय मिले, जरूर आइए ❤️
+
+See you soon 😊`;
+
+    const cleanedPhone = phone.replace(/\D/g, "");
+    const url = `https://wa.me/91${cleanedPhone}?text=${encodeURIComponent(message)}`;
+
+    // 🔥 Mark as sent immediately
+    fetch(`/reminder-sent/${phone}`, { method: "POST" })
+        .then(() => {
+            loadReminders();  // reload list
+        });
+
+    // Open WhatsApp
+    window.open(url, "_blank");
+}
+
+function updateTodaySummary(data) {
+
+    const today = new Date().toDateString();
+
+    let todayBookings = 0;
+    let todayRevenue = 0;
+    let serviceCount = {};
+    let phoneSet = new Set();
+
+    data.forEach(b => {
+        const date = new Date(b.createdAt).toDateString();
+
+        if (date === today) {
+            todayBookings++;
+            todayRevenue += b.price;
+            phoneSet.add(b.phone);
+
+            serviceCount[b.service] = (serviceCount[b.service] || 0) + 1;
+        }
+    });
+
+    let mostUsedService = "-";
+    let max = 0;
+
+    for (let service in serviceCount) {
+        if (serviceCount[service] > max) {
+            max = serviceCount[service];
+            mostUsedService = service;
+        }
+    }
+
+    document.getElementById("todaySummary").innerHTML = `
+        <p style="color:#D1D5DB;">Total Bookings Today: 
+            <b style="color:#22C55E;">${todayBookings}</b>
+        </p>
+
+        <p style="color:#D1D5DB;">Total Revenue Today: 
+            <b style="color:#22C55E;">₹ ${todayRevenue}</b>
+        </p>
+
+        <p style="color:#D1D5DB;">Most Used Service: 
+            <b style="color:#22C55E;">${mostUsedService}</b>
+        </p>
+
+        <p style="color:#D1D5DB;">Unique Customers Today: 
+            <b style="color:#22C55E;">${phoneSet.size}</b>
+        </p>
+    `;
+}
+
+function generateClosingReport() {
+    const summary = document.getElementById("todaySummary").innerText;
+    alert("Today's Closing Report\n\n" + summary);
+}
+
+async function openTodayReport() {
+
+    // switch tab manually
+    document.querySelectorAll(".content").forEach(c => c.classList.remove("active-content"));
+    document.getElementById("todayReport").classList.add("active-content");
+
+    const res = await fetch("/today-details");
+    const data = await res.json();
+
+    const table = document.getElementById("todayTable");
+    table.innerHTML = "";
+
+    data.customers.forEach(c => {
+        table.innerHTML += `
+            <tr>
+                <td>${c.name}</td>
+                <td>${c.phone}</td>
+                <td>${c.service}</td>
+                <td>${c.price}</td>
+                <td>${formatTime(c.time)}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("todayStats").innerHTML = `
+        <p style="color:#E5E7EB;">
+            Total Revenue: 
+            <b style="color:#22C55E;">₹ ${data.totalRevenue}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            Total Bookings: 
+            <b style="color:#22C55E;">${data.totalBookings}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            New Customers: 
+            <b style="color:#22C55E;">${data.newCustomers}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            Repeat Customers: 
+            <b style="color:#22C55E;">${data.repeatCustomers}</b>
+        </p>
+    `;
+}
+async function openWeekReport() {
+    switchContent("weekReport");
+    loadReport("/week-details", "week");
+}
+
+async function openMonthReport() {
+    switchContent("monthReport");
+    loadReport("/month-details", "month");
+}
+
+async function openYearReport() {
+    switchContent("yearReport");
+    loadReport("/year-details", "year");
+}
+
+function switchContent(id) {
+    document.querySelectorAll(".content")
+        .forEach(c => c.classList.remove("active-content"));
+    document.getElementById(id)
+        .classList.add("active-content");
+}
+
+async function loadReport(url, type) {
+
+    const res = await fetch(url);
+    const data = await res.json();
+    window.currentReportData = data.customers;
+
+    const table = document.getElementById(type + "Table");
+    const stats = document.getElementById(type + "Stats");
+
+    table.innerHTML = "";
+
+    data.customers.forEach(c => {
+        table.innerHTML += `
+            <tr>
+                <td>${c.name}</td>
+                <td>${c.phone}</td>
+                <td>${c.service}</td>
+                <td>${c.price}</td>
+                <td>${formatTime(c.time)}</td>
+            </tr>
+        `;
+    });
+
+    stats.innerHTML = `
+        <p style="color:#E5E7EB;">
+            Total Revenue: 
+            <b style="color:#22C55E;">₹ ${data.totalRevenue}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            Total Bookings: 
+            <b style="color:#22C55E;">${data.totalBookings}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            New Customers: 
+            <b style="color:#22C55E;">${data.newCustomers}</b>
+        </p>
+
+        <p style="color:#E5E7EB;">
+            Repeat Customers: 
+            <b style="color:#22C55E;">${data.repeatCustomers}</b>
+        </p>
+    `;
+}
+
+
+async function downloadTodayPDF() {
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 20;
+
+    // ===== HEADER =====
+    doc.setFillColor(29, 191, 115);
+    doc.rect(0, 0, pageWidth, 25, "F");
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.text("Fancy Hair Salon - Daily Report", 20, 16);
+
+    doc.setTextColor(0, 0, 0);
+
+    // ===== DATE FORMAT DD/MM/YYYY =====
+    const now = new Date();
+    const formattedDate =
+        now.getDate() + "/" +
+        (now.getMonth() + 1) + "/" +
+        now.getFullYear();
+
+    doc.setFontSize(11);
+    doc.text("Report Date: " + formattedDate, 20, 35);
+
+    // ===== GET STATS VALUES CLEANLY =====
+    const statsDiv = document.getElementById("todayStats");
+    const statsLines = statsDiv.innerText.split("\n");
+
+    let totalRevenue = "";
+    let totalBookings = "";
+    let newCustomers = "";
+    let repeatCustomers = "";
+
+    statsLines.forEach(line => {
+        if (line.includes("Revenue")) totalRevenue = line;
+        if (line.includes("Bookings")) totalBookings = line;
+        if (line.includes("New")) newCustomers = line;
+        if (line.includes("Repeat")) repeatCustomers = line;
+    });
+
+    // ===== HIGHLIGHTED SUMMARY BOX =====
+    y = 45;
+
+    doc.setDrawColor(29, 191, 115);
+    doc.setLineWidth(0.8);
+    doc.rect(15, y, pageWidth - 30, 40);
+
+    // ===== BIG TOTAL REVENUE =====
+    doc.setFontSize(20);          // BIG
+    doc.setFont(undefined, "bold");  // BOLD
+    doc.setTextColor(0, 0, 0);    // BLACK
+    doc.text(totalRevenue, 20, y + 12);
+
+    // Reset font back to normal
+    doc.setFont(undefined, "normal");
+    doc.setFontSize(12);
+    doc.setFontSize(12);
+    doc.setTextColor(0, 0, 0);
+    doc.text(totalBookings, 20, y + 20);
+    doc.text(newCustomers, 20, y + 28);
+    doc.text(repeatCustomers, 20, y + 36);
+
+    // ===== TABLE HEADER =====
+    y = y + 55;
+
+    const startX = 15;
+    const colWidths = [65, 35, 30, 20, 40];
+    const headers = ["Name", "Phone", "Service", "Price", "Time"];
+
+    doc.setFillColor(255, 215, 0);
+    doc.rect(startX, y, colWidths.reduce((a,b)=>a+b), 10, "F");
+
+    let currentX = startX;
+    headers.forEach((header, i) => {
+        doc.setTextColor(0,0,0);
+        doc.text(header, currentX + 3, y + 7);
+        currentX += colWidths[i];
+    });
+
+    y += 10;
+
+    // ===== TABLE ROWS WITH LINES =====
+    doc.setFontSize(11);
+
+    document.querySelectorAll("#todayTable tr").forEach(row => {
+
+        const cols = row.querySelectorAll("td");
+        currentX = startX;
+
+        // Row border
+        doc.rect(startX, y, colWidths.reduce((a,b)=>a+b), 10);
+
+        for (let i = 0; i < cols.length; i++) {
+            doc.text(cols[i].innerText, currentX + 3, y + 7);
+            currentX += colWidths[i];
+        }
+
+        y += 10;
+
+        if (y > 270) {
+            doc.addPage();
+            y = 20;
+        }
+    });
+
+    // ===== FOOTER =====
+    doc.setFontSize(10);
+    doc.setTextColor(150);
+    doc.text("Generated by Fancy Hair Salon Dashboard", 20, 290);
+
+    doc.save("Fancy-Hair-Salon-Daily-Report.pdf");
+}
+async function downloadReportPDF(type) {
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 20;
+
+    // ===== HEADER =====
+    doc.setFillColor(29, 191, 115);
+    doc.rect(0, 0, pageWidth, 25, "F");
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.text(`Fancy Hair Salon - ${type.toUpperCase()} Report`, 20, 16);
+
+    doc.setTextColor(0, 0, 0);
+
+    // ===== DATE RANGE =====
+    const now = new Date();
+    let dateInfo = "";
+
+    if (type === "week") {
+        const last7 = new Date();
+        last7.setDate(now.getDate() - 7);
+
+        dateInfo = `From: ${last7.getDate()}/${last7.getMonth()+1}/${last7.getFullYear()}
+To: ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+    }
+
+    if (type === "month") {
+        dateInfo = `Month: ${now.getMonth()+1}/${now.getFullYear()}`;
+    }
+
+    if (type === "year") {
+        dateInfo = `Year: ${now.getFullYear()}`;
+    }
+
+    doc.setFontSize(11);
+    doc.text(dateInfo, 20, 35);
+
+    // ===== GET STATS =====
+    const statsDiv = document.getElementById(type + "Stats");
+    const statsLines = statsDiv.innerText.split("\n");
+
+    let totalRevenue = "";
+    let totalBookings = "";
+    let newCustomers = "";
+    let repeatCustomers = "";
+
+    statsLines.forEach(line => {
+        if (line.includes("Revenue")) totalRevenue = line;
+        if (line.includes("Bookings")) totalBookings = line;
+        if (line.includes("New")) newCustomers = line;
+        if (line.includes("Repeat")) repeatCustomers = line;
+    });
+
+    // ===== SUMMARY BOX =====
+    y = 45;
+
+    doc.setDrawColor(29, 191, 115);
+    doc.setLineWidth(0.8);
+    doc.rect(15, y, pageWidth - 30, 40);
+
+    doc.setFontSize(18);
+    doc.setFont(undefined, "bold");
+    doc.text(totalRevenue, 20, y + 12);
+
+    doc.setFont(undefined, "normal");
+    doc.setFontSize(12);
+    doc.text(totalBookings, 20, y + 20);
+    doc.text(newCustomers, 20, y + 28);
+    doc.text(repeatCustomers, 20, y + 36);
+
+    // ===== TABLE HEADER =====
+    y = y + 55;
+
+    const startX = 15;
+    const colWidths = [65, 35, 30, 20, 25, 45];
+    const headers = ["Name", "Phone", "Service", "Price", "Date", "Time"];
+
+    doc.setFillColor(255, 215, 0);
+    doc.rect(startX, y, colWidths.reduce((a,b)=>a+b), 10, "F");
+
+    let currentX = startX;
+    headers.forEach((header, i) => {
+        doc.setTextColor(0,0,0);
+        doc.text(header, currentX + 3, y + 7);
+        currentX += colWidths[i];
+    });
+
+    y += 10;
+
+    // ===== TABLE ROWS =====
+    doc.setFontSize(11);
+
+    window.currentReportData.forEach(customer => {
+
+        currentX = startX;
+
+        doc.rect(startX, y, colWidths.reduce((a,b)=>a+b), 10);
+
+        doc.text(customer.name, currentX + 3, y + 7);
+        currentX += colWidths[0];
+
+        doc.text(customer.phone, currentX + 3, y + 7);
+        currentX += colWidths[1];
+
+        doc.text(customer.service, currentX + 3, y + 7);
+        currentX += colWidths[2];
+
+        doc.text(String(customer.price), currentX + 3, y + 7);
+        currentX += colWidths[3];
+
+        // 🔥 ADD DATE HERE (not visible in table but visible in PDF)
+        const formattedDate = formatDate(customer.createdAt);
+        doc.text(formattedDate, currentX + 3, y + 7);
+        currentX += colWidths[4];
+
+        doc.text(formatTime(customer.time), currentX + 3, y + 7);
+
+        y += 10;
+
+        if (y > 270) {
+            doc.addPage();
+            y = 20;
+        }
+    });
+
+    // ===== FOOTER =====
+    doc.setFontSize(10);
+    doc.setTextColor(150);
+    doc.text("Generated by Fancy Hair Salon Dashboard", 20, 290);
+
+    doc.save(`Fancy-Hair-Salon-${type}-Report.pdf`);
+}
+
+function openDateReport() {
+    switchContent("dateReport");
+
+    // default today
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("selectedDate").value = today;
+
+    loadDateReport();
+}
+
+async function loadDateReport() {
+
+    const date = document.getElementById("selectedDate").value;
+
+    const res = await fetch(`/daily-details?date=${date}`);
+    const data = await res.json();
+
+    const table = document.getElementById("dateTable");
+    const stats = document.getElementById("dateStats");
+
+    table.innerHTML = "";
+
+    data.customers.forEach(c => {
+        table.innerHTML += `
+            <tr>
+                <td>${c.name}</td>
+                <td>${c.phone}</td>
+                <td>${c.service}</td>
+                <td>${c.price}</td>
+                <td>${formatTime(c.time)}</td>
+            </tr>
+        `;
+    });
+
+    stats.innerHTML = `
+        <p>Total Revenue: <b style="color:#22C55E;">₹ ${data.totalRevenue}</b></p>
+        <p>Total Bookings: <b style="color:#22C55E;">${data.totalBookings}</b></p>
+        <p>New Customers: <b style="color:#22C55E;">${data.newCustomers}</b></p>
+        <p>Repeat Customers: <b style="color:#22C55E;">${data.repeatCustomers}</b></p>
+    `;
+}
+
+
+
+setInterval(() => {
+    loadData();
+    updateReminderBadge();
+}, 60000);
+
+loadData();
+updateReminderBadge();
+
+
+
+</script>
+
+</body>
+</html>
+
